@@ -1,0 +1,14 @@
+image:
+  file: .gitpod.Dockerfile
+
+tasks:
+  - name: Android Setup
+    init: echo "Preparing Android SDK..."
+    command: |
+      echo "Android environment ready"
+      sdkmanager --list 2>/dev/null || true
+
+vscode:
+  extensions:
+    - mathiasfrohlich.Kotlin
+    - vscjava.vscode-gradle
