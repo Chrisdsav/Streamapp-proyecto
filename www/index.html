@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#141414">
+  <title>PIJASTREAM</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== MENÚ LATERAL ===== -->
+<div class="side-menu-overlay" id="sideMenuOverlay" onclick="closeSideMenu(event)">
+  <div class="side-menu">
+    <div class="side-menu-header">
+      <svg class="side-menu-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="42" rx="30" ry="28" fill="white"/>
+        <rect x="36" y="62" width="28" height="14" rx="4" fill="white"/>
+        <rect x="38" y="68" width="5" height="8" rx="1" fill="#141414"/>
+        <rect x="47" y="68" width="5" height="8" rx="1" fill="#141414"/>
+        <rect x="56" y="68" width="5" height="8" rx="1" fill="#141414"/>
+        <ellipse cx="38" cy="40" rx="9" ry="10" fill="#141414"/>
+        <ellipse cx="62" cy="40" rx="9" ry="10" fill="#141414"/>
+        <ellipse cx="50" cy="52" rx="4" ry="3" fill="#141414"/>
+        <line x1="15" y1="82" x2="85" y2="95" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <line x1="85" y1="82" x2="15" y2="95" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="15" cy="82" r="5" fill="white"/>
+        <circle cx="85" cy="82" r="5" fill="white"/>
+        <circle cx="15" cy="95" r="5" fill="white"/>
+        <circle cx="85" cy="95" r="5" fill="white"/>
+      </svg>
+      <span class="side-menu-title">PIJASTREAM</span>
+    </div>
+    <div class="side-menu-items">
+      <div class="side-menu-item" onclick="showPage('home'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        <span>Inicio</span>
+      </div>
+      <div class="side-menu-item" onclick="showPage('movies'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 14h5M17 14h5"/></svg>
+        <span>Películas</span>
+      </div>
+      <div class="side-menu-item" onclick="showPage('series'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Series</span>
+      </div>
+      <div class="side-menu-item" onclick="showPage('anime'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><path d="M4 6C4 6 6 3 12 3s8 3 8 3"/><path d="M3 10s1.5-1 4-1 4 2 5 2 3-2 5-2 4 1 4 1"/><circle cx="9" cy="13" r="2"/><circle cx="15" cy="13" r="2"/><path d="M9 18s1 2 3 2 3-2 3-2"/></svg>
+        <span>Anime</span>
+      </div>
+      <div class="side-menu-item" onclick="showPage('tv'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><path d="M5 6l7-4 7 4"/><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>TV en Vivo</span>
+      </div>
+      <div class="side-menu-item" onclick="showPage('mylist'); closeSideMenuDirect();">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span>Mi Lista</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BÚSQUEDA OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-top">
+    <input class="search-main-input" id="searchMainInput" type="text"
+      placeholder="Título, actor, director..." oninput="liveSearch(this.value)">
+    <span class="search-close" onclick="closeSearch()">Cerrar</span>
+  </div>
+  <div class="search-filters">
+    <div class="search-filter-item">
+      <label>AÑO</label>
+      <input type="number" id="filterYear" placeholder="2024" min="1900" max="2026">
+    </div>
+    <div class="search-filter-item">
+      <label>GÉNERO</label>
+      <select id="filterGenre">
+        <option value="">Todos</option>
+        <option value="28">Acción</option>
+        <option value="35">Comedia</option>
+        <option value="18">Drama</option>
+        <option value="27">Terror</option>
+        <option value="878">Sci-Fi</option>
+        <option value="10749">Romance</option>
+        <option value="16">Animación</option>
+        <option value="80">Crimen</option>
+        <option value="99">Documental</option>
+        <option value="14">Fantasía</option>
+        <option value="12">Aventura</option>
+        <option value="10751">Familia</option>
+        <option value="53">Suspenso</option>
+        <option value="10752">Bélico</option>
+      </select>
+    </div>
+    <div class="search-filter-item">
+      <label>IDIOMA</label>
+      <select id="filterLang">
+        <option value="">Todos</option>
+        <option value="es">Español</option>
+        <option value="en">Inglés</option>
+        <option value="ja">Japonés</option>
+        <option value="fr">Francés</option>
+        <option value="pt">Portugués</option>
+        <option value="ko">Coreano</option>
+      </select>
+    </div>
+    <div class="search-filter-item">
+      <label>PAÍS</label>
+      <select id="filterCountry">
+        <option value="">Todos</option>
+        <option value="MX">México</option>
+        <option value="AR">Argentina</option>
+        <option value="CO">Colombia</option>
+        <option value="ES">España</option>
+        <option value="US">Estados Unidos</option>
+        <option value="JP">Japón</option>
+        <option value="KR">Corea del Sur</option>
+        <option value="GB">Reino Unido</option>
+        <option value="FR">Francia</option>
+        <option value="BR">Brasil</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn-search-go" onclick="advancedSearch()">BUSCAR</button>
+  <div class="search-results-overlay" id="searchResultsOverlay"></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="top-navbar" id="topNavbar">
+  <div class="nav-left">
+    <div class="hamburger" onclick="openSideMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="nav-center" onclick="showPage('home')" style="cursor:pointer;">
+    <span style="
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #9B30FF;
+      text-transform: uppercase;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    ">PIJASTREAM</span>
+  </div>
+  <div class="nav-right">
+    <div class="search-btn" onclick="openSearch()">
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== CONTENIDO PRINCIPAL ===== -->
+<main id="mainContent">
+
+  <!-- INICIO -->
+  <div id="page-home" class="page">
+    <div class="hero-minimal">
+      <div class="hero-featured" id="heroFeatured">
+        <div class="spinner"><div class="spinner-circle"></div></div>
+      </div>
+      <div class="hero-thumbs" id="heroThumbs"></div>
+    </div>
+    <section class="section" style="margin-top:12px;">
+      <div class="section-header">
+        <div class="section-title">TENDENCIAS <span class="section-subtitle">esta semana</span></div>
+        <span class="see-all" onclick="openCatalog('trending')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="trendingRow">
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">PELÍCULAS <span class="section-subtitle">populares</span></div>
+        <span class="see-all" onclick="openCatalog('movie')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="popularRow">
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">SERIES <span class="section-subtitle">populares</span></div>
+        <span class="see-all" onclick="openCatalog('tv')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="seriesRow">
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-poster"></div><div class="skeleton skeleton-text"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div id="page-results" class="page" style="display:none;">
+    <div class="page-header" style="display:flex;align-items:center;gap:12px;">
+      <div onclick="closeResults()" style="cursor:pointer;font-size:22px;color:var(--text-secondary);">←</div>
+      <h2 id="resultsTitle" style="font-size:18px;font-weight:800;">Resultados</h2>
+    </div>
+    <div id="resultsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 16px 30px;"></div>
+    <div id="resultsLoadMore" style="padding:10px 16px 30px;display:none;">
+      <button onclick="loadMoreResults()" style="width:100%;background:var(--bg-card);color:white;border:1px solid #444;padding:12px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Cargar más</button>
+    </div>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <div id="page-catalog" class="page" style="display:none;">
+    <div class="page-header" style="display:flex;align-items:center;gap:12px;">
+      <div onclick="closeCatalog()" style="cursor:pointer;font-size:22px;color:var(--text-secondary);">←</div>
+      <h2 id="catalogTitle" style="font-size:18px;font-weight:800;">Catálogo</h2>
+    </div>
+    <div class="genre-filters" id="catalogGenreFilters"></div>
+    <div id="catalogGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 16px 30px;"></div>
+    <div style="padding:10px 16px 30px;">
+      <button onclick="loadMoreCatalog()" style="width:100%;background:var(--bg-card);color:white;border:1px solid #444;padding:12px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Cargar más</button>
+    </div>
+  </div>
+
+  <!-- PELÍCULAS -->
+  <div id="page-movies" class="page" style="display:none;">
+    <div class="page-header"><h2>Películas</h2></div>
+    <div class="genre-filters" id="movieGenreFilters">
+      <div class="genre-chip active" onclick="filterMovies(0,this)">Todos</div>
+      <div class="genre-chip" onclick="filterMovies(28,this)">Acción</div>
+      <div class="genre-chip" onclick="filterMovies(35,this)">Comedia</div>
+      <div class="genre-chip" onclick="filterMovies(18,this)">Drama</div>
+      <div class="genre-chip" onclick="filterMovies(27,this)">Terror</div>
+      <div class="genre-chip" onclick="filterMovies(878,this)">Sci-Fi</div>
+      <div class="genre-chip" onclick="filterMovies(10749,this)">Romance</div>
+      <div class="genre-chip" onclick="filterMovies(16,this)">Animación</div>
+      <div class="genre-chip" onclick="filterMovies(12,this)">Aventura</div>
+      <div class="genre-chip" onclick="filterMovies(80,this)">Crimen</div>
+    </div>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">TENDENCIAS</div>
+        <span class="see-all" onclick="openCatalog('movie')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="moviesTrendingRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">POPULARES</div>
+        <span class="see-all" onclick="openCatalog('movie')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="moviesPopularRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">MEJOR VALORADAS</div>
+        <span class="see-all" onclick="openCatalog('movie')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="moviesTopRow"></div>
+    </section>
+  </div>
+
+  <!-- SERIES -->
+  <div id="page-series" class="page" style="display:none;">
+    <div class="page-header"><h2>Series</h2></div>
+    <div class="genre-filters" id="seriesGenreFilters">
+      <div class="genre-chip active" onclick="filterSeries(0,this)">Todos</div>
+      <div class="genre-chip" onclick="filterSeries(10759,this)">Acción</div>
+      <div class="genre-chip" onclick="filterSeries(35,this)">Comedia</div>
+      <div class="genre-chip" onclick="filterSeries(18,this)">Drama</div>
+      <div class="genre-chip" onclick="filterSeries(9648,this)">Misterio</div>
+      <div class="genre-chip" onclick="filterSeries(10765,this)">Sci-Fi</div>
+      <div class="genre-chip" onclick="filterSeries(10762,this)">Infantil</div>
+      <div class="genre-chip" onclick="filterSeries(10766,this)">Telenovela</div>
+    </div>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">TENDENCIAS</div>
+        <span class="see-all" onclick="openCatalog('tv')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="seriesTrendingRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">POPULARES</div>
+        <span class="see-all" onclick="openCatalog('tv')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="seriesPopularRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">MEJOR VALORADAS</div>
+        <span class="see-all" onclick="openCatalog('tv')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="seriesTopRow"></div>
+    </section>
+  </div>
+
+  <!-- ANIME -->
+  <div id="page-anime" class="page" style="display:none;">
+    <div class="anime-header">
+      <div style="font-size:11px;font-weight:700;color:var(--purple-bright);letter-spacing:2px;margin-bottom:8px;">ANIME</div>
+      <h2 class="tv-title">MUNDO ANIME</h2>
+      <p class="tv-subtitle">Los mejores animes del momento</p>
+    </div>
+    <div class="genre-filters">
+      <div class="genre-chip active" onclick="filterAnime('',this)">Todos</div>
+      <div class="genre-chip" onclick="filterAnime('action',this)">Acción</div>
+      <div class="genre-chip" onclick="filterAnime('adventure',this)">Aventura</div>
+      <div class="genre-chip" onclick="filterAnime('comedy',this)">Comedia</div>
+      <div class="genre-chip" onclick="filterAnime('drama',this)">Drama</div>
+      <div class="genre-chip" onclick="filterAnime('fantasy',this)">Fantasía</div>
+      <div class="genre-chip" onclick="filterAnime('romance',this)">Romance</div>
+    </div>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">EN EMISIÓN</div>
+        <span class="see-all" onclick="openCatalog('anime')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="animeAiringRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">MÁS POPULARES</div>
+        <span class="see-all" onclick="openCatalog('anime')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="animePopularRow"></div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">MEJOR VALORADOS</div>
+        <span class="see-all" onclick="openCatalog('anime')">VER TODO ›</span>
+      </div>
+      <div class="cards-row" id="animeTopRow"></div>
+    </section>
+  </div>
+
+  <!-- TV EN VIVO -->
+  <div id="page-tv" class="page" style="display:none;">
+    <div class="tv-header">
+      <div style="font-size:11px;font-weight:700;color:var(--purple-bright);letter-spacing:2px;margin-bottom:8px;">EN VIVO</div>
+      <h2 class="tv-title">TV EN VIVO, GRATIS</h2>
+      <p class="tv-subtitle">Canales en español · Colombia · México · Argentina</p>
+    </div>
+    <div class="country-filters" id="countryFilters">
+      <div class="country-chip active" onclick="filterTV('all',this)">Todos</div>
+      <div class="country-chip" onclick="filterTV('CO',this)">Colombia</div>
+      <div class="country-chip" onclick="filterTV('MX',this)">México</div>
+      <div class="country-chip" onclick="filterTV('AR',this)">Argentina</div>
+      <div class="country-chip" onclick="filterTV('ES',this)">España</div>
+      <div class="country-chip" onclick="filterTV('US',this)">USA Hispano</div>
+      <div class="country-chip" onclick="filterTV('sports',this)">Deportes</div>
+      <div class="country-chip" onclick="filterTV('news',this)">Noticias</div>
+    </div>
+    <div id="channelsList" style="padding-bottom:20px;">
+      <div class="spinner"><div class="spinner-circle"></div></div>
+    </div>
+  </div>
+
+  <!-- MI LISTA -->
+  <div id="page-mylist" class="page" style="display:none;">
+    <div class="mylist-page">
+      <h2 class="mylist-title">Mi Lista</h2>
+      <div id="mylistGrid" class="mylist-grid"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== DETALLE ===== -->
+<div class="detail-page" id="detailPage">
+  <div class="detail-back-btn" onclick="closeDetail()">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </div>
+  <div class="detail-backdrop-wrap">
+    <img id="detailBackdrop" class="detail-backdrop" src="" alt="">
+    <div class="detail-gradient"></div>
+  </div>
+  <div class="detail-poster-wrap">
+    <img id="detailPoster" class="detail-poster-img" src="" alt="">
+    <h1 id="detailTitle" class="detail-poster-title"></h1>
+    <div class="detail-poster-meta">
+      <span id="detailYear" class="detail-poster-year"></span>
+      <span style="color:#444;">·</span>
+      <span id="detailRating" class="detail-poster-rating">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#9B30FF" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="detailRatingVal"></span>
+      </span>
+    </div>
+    <div class="detail-action-row">
+      <button class="btn-play-detail" id="detailPlayBtn" onclick="playContent()">
+        ▶ Ver ahora
+      </button>
+      <div class="btn-heart-detail" id="detailHeartBtn" onclick="toggleDetailHeart()">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="detail-info-section">
+    <p class="detail-section-label">Géneros</p>
+    <div class="detail-genres-row" id="detailGenres"></div>
+  </div>
+  <div class="detail-info-section">
+    <p class="detail-section-label">Sinopsis</p>
+    <p class="detail-description" id="detailDescription"></p>
+  </div>
+  <div class="detail-info-section">
+    <div class="detail-meta-row">
+      <div class="meta-item"><label>PUNTUACIÓN</label><span class="highlight" id="metaScore"></span></div>
+      <div class="meta-item"><label>AÑO</label><span id="metaYear"></span></div>
+      <div class="meta-item"><label>TIPO</label><span id="metaType"></span></div>
+      <div class="meta-item"><label>DURACIÓN</label><span id="metaDuration"></span></div>
+      <div class="meta-item"><label>VOTOS</label><span id="metaVotes"></span></div>
+      <div class="meta-item"><label>ESTADO</label><span id="metaStatus"></span></div>
+    </div>
+  </div>
+  <div class="detail-info-section" id="detailCastSection">
+    <p class="detail-section-label">Reparto</p>
+    <div class="cast-row" id="detailCast"></div>
+  </div>
+  <div class="detail-info-section" style="padding-bottom:40px;">
+    <p class="detail-section-label">También te puede gustar</p>
+    <div class="cards-row" id="detailSimilar"></div>
+  </div>
+</div>
+
+<!-- ===== EPISODIOS SHEET ===== -->
+<div class="episodes-sheet" id="episodesSheet">
+  <div class="episodes-backdrop" onclick="closeEpisodes()"></div>
+  <div class="episodes-panel">
+    <div class="episodes-handle"></div>
+    <div class="episodes-header">
+      <div>
+        <div class="episodes-header-title">Seleccionar Episodio</div>
+        <div class="episodes-header-sub" id="episodesSubtitle"></div>
+      </div>
+      <div class="episodes-close" onclick="closeEpisodes()">✕</div>
+    </div>
+    <div class="seasons-tabs" id="seasonsTabs"></div>
+    <div class="episodes-list" id="episodesList"></div>
+  </div>
+</div>
+
+<!-- ===== NAV INFERIOR ===== -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="showPage('home')" id="nav-home">
+    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    <span class="nav-label">Inicio</span>
+  </div>
+  <div class="nav-item" onclick="showPage('movies')" id="nav-movies">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 14h5M17 14h5"/></svg>
+    <span class="nav-label">Películas</span>
+  </div>
+  <div class="nav-item" onclick="showPage('series')" id="nav-series">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    <span class="nav-label">Series</span>
+  </div>
+  <div class="nav-item" onclick="showPage('anime')" id="nav-anime">
+    <svg viewBox="0 0 24 24"><path d="M4 6C4 6 6 3 12 3s8 3 8 3"/><path d="M3 10s1.5-1 4-1 4 2 5 2 3-2 5-2 4 1 4 1"/><circle cx="9" cy="13" r="2"/><circle cx="15" cy="13" r="2"/><path d="M9 18s1 2 3 2 3-2 3-2"/></svg>
+    <span class="nav-label">Anime</span>
+  </div>
+  <div class="nav-item" onclick="showPage('tv')" id="nav-tv">
+    <svg viewBox="0 0 24 24"><path d="M5 6l7-4 7 4"/><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="3"/></svg>
+    <span class="nav-label">TV</span>
+  </div>
+</nav>
+
+<script src="js/tmdb.js"></script>
+<script src="js/anime.js"></script>
+<script src="js/tv.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

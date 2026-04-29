@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StreamApp</string>
+    <string name="title_activity_main">StreamApp</string>
+    <string name="package_name">com.mugiwara.streamapp</string>
+    <string name="custom_url_scheme">com.mugiwara.streamapp</string>
+</resources>
